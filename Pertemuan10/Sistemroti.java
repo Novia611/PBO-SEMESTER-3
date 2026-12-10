@@ -68,9 +68,7 @@ public class Sistemroti {
         System.out.println("Total transaksi      : " + pemesananroti.getTotalTransaksi()); 
         System.out.println("Total pendapatan     : Rp " + pemesananroti.getTotalPendapatan()); 
   
-        infoMenuRoti(roti1, roti2, roti3); // BARU
-        memorymanagement.tampilkanHasil(roti1, roti2, roti3); // DIGANTI (dulu jalankanDemo)
-        input.close(); 
+        
     } 
     public static void demoInheritance(menuroti roti1, menuroti roti2, menuroti roti3) { 
         System.out.println(); 
