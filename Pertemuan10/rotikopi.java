@@ -1,38 +1,26 @@
 package Pertemuan10;
 
 public class rotikopi extends menuroti {
-     private String levelKopi; 
- 
-    public rotikopi(String nama, int harga, String levelKopi) { 
-        super(nama, harga); 
-        this.levelKopi = levelKopi; 
-    } 
- 
-    public String getLevelKopi() { 
-        return this.levelKopi; 
-    } 
-    public void setLevelKopi(String levelKopi) { 
-        this.levelKopi = levelKopi; 
-    } 
+      private String levelKopi;
 
-    // BARU: override (polimorfisme)
-    @Override
-    public String getDeskripsi() {
-        return "Roti kopi level " + this.levelKopi;
+    public rotikopi(String nama, int harga, String levelKopi) {
+        super(nama, harga);
+        this.levelKopi = levelKopi;
     }
 
-    @Override
-    public String infoRasa() {
-        return "Rasa kopi level " + this.levelKopi;
+    public String getLevelKopi() {
+        return this.levelKopi;
     }
 
+    public void setLevelKopi(String levelKopi) {
+        this.levelKopi = levelKopi;
+    }
+
+    // POLYMORPHISM: override tampilkanDeskripsi()
+    // dengan versi khusus Roti Kopi
     @Override
-    public int hitungDiskon(int jumlah) {
-        // diskon tetap Rp 1000 jika beli 4 atau lebih
-        if (jumlah >= 4) {
-            return 1000;
-        }
-        return 0;
+    public void tampilkanDeskripsi() {
+        System.out.println("Deskripsi Roti Kopi: " + getNama() + " level " + this.levelKopi);
     }
     
 }

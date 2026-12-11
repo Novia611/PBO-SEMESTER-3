@@ -1,17 +1,17 @@
 package Pertemuan10;
 
 public class pemesananroti {
-    private menuroti roti;
+     private menuroti roti;
     private int jumlah;
     private int bayar;
- 
+
     private static int totalTransaksi = 0;
     private static int totalPendapatan = 0;
- 
+
     public void setRoti(menuroti roti) {
         this.roti = roti;
     }
- 
+
     public void setJumlah(int jumlah) {
         if (jumlah > 0) {
             this.jumlah = jumlah;
@@ -19,7 +19,7 @@ public class pemesananroti {
             this.jumlah = 0;
         }
     }
- 
+
     public void setBayar(int bayar) {
         if (bayar >= 0) {
             this.bayar = bayar;
@@ -27,18 +27,23 @@ public class pemesananroti {
             this.bayar = 0;
         }
     }
-    public menuroti getroti(){
+
+    public menuroti getroti() {
         return this.roti;
     }
-    public int getjumlah(){
+
+    public int getjumlah() {
         return this.jumlah;
     }
-    public int getBayar(){
+
+    public int getBayar() {
         return this.bayar;
     }
-    public int getTotal(){
+
+    public int getTotal() {
         return roti.getHarga() * this.jumlah;
     }
+
     public int getDiskon() {
         if (this.jumlah >= 10) {
             return getTotal() * 10 / 100;
@@ -46,27 +51,28 @@ public class pemesananroti {
             return 0;
         }
     }
+
     public int getTotalBayar() {
         return getTotal() - getDiskon();
     }
- 
+
     public int getKembalian() {
         return this.bayar - getTotalBayar();
     }
- 
+
     public static int getTotalTransaksi() {
         return totalTransaksi;
     }
- 
+
     public static int getTotalPendapatan() {
         return totalPendapatan;
     }
- 
+
     public void catatTransaksi() {
         totalTransaksi++;
         totalPendapatan += getTotalBayar();
     }
- 
+
     public void cetakStruk() {
         System.out.println("==================");
         System.out.println("   Cetak Struk    ");
